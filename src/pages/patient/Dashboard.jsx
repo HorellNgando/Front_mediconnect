@@ -1,0 +1,452 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  CalendarIcon,
+  ClockIcon,
+  DocumentTextIcon,
+  UserGroupIcon,
+  VideoCameraIcon,
+  ArrowLongRightIcon,
+  PlusIcon,
+  EllipsisHorizontalIcon,
+  BellIcon,
+  MagnifyingGlassIcon,
+  ChatBubbleLeftRightIcon,
+  ChevronRightIcon,
+  DocumentArrowDownIcon,
+  UserCircleIcon,
+  ChartBarIcon,
+  ChatBubbleOvalLeftIcon
+} from '@heroicons/react/24/outline';
+
+const stats = [
+  { 
+    id: 1, 
+    name: 'Prochain RDV', 
+    value: '15 Déc 2023', 
+    subValue: '09:00 • Dr. Martin',
+    icon: CalendarIcon, 
+    color: 'text-blue-600', 
+    bgColor: 'bg-blue-50',
+    trend: { value: '+2.6%', type: 'increase' }
+  },
+  { 
+    id: 2, 
+    name: 'Documents en attente', 
+    value: '2', 
+    subValue: 'À signer',
+    icon: DocumentTextIcon, 
+    color: 'text-purple-600', 
+    bgColor: 'bg-purple-50',
+    trend: { value: '+0.5%', type: 'increase' }
+  },
+  { 
+    id: 3, 
+    name: 'Messages non lus', 
+    value: '3', 
+    subValue: 'Dans la messagerie',
+    icon: BellIcon, 
+    color: 'text-amber-600', 
+    bgColor: 'bg-amber-50',
+    trend: { value: '-0.1%', type: 'decrease' }
+  },
+  { 
+    id: 4, 
+    name: 'Consultations cette semaine', 
+    value: '1', 
+    subValue: 'Prochaine dans 2 jours',
+    icon: ChartBarIcon, 
+    color: 'text-emerald-600', 
+    bgColor: 'bg-emerald-50',
+    trend: { value: '+12%', type: 'increase' }
+  },
+];
+
+const appointments = [
+  { 
+    id: 1, 
+    name: 'Consultation de suivi', 
+    date: '15 Déc 2023', 
+    time: '09:00', 
+    doctor: 'Dr. Martin', 
+    type: 'En ligne', 
+    status: 'Confirmé',
+    avatarColor: 'bg-blue-100',
+    iconColor: 'text-blue-600'
+  },
+  { 
+    id: 2, 
+    name: 'Examen médical', 
+    date: '20 Déc 2023', 
+    time: '14:30', 
+    doctor: 'Dr. Lefebvre', 
+    type: 'Présentiel', 
+    status: 'Confirmé',
+    avatarColor: 'bg-emerald-100',
+    iconColor: 'text-emerald-600'
+  },
+];
+
+const documents = [
+  { 
+    id: 1, 
+    name: 'Compte-rendu consultation', 
+    date: '10 Déc 2023', 
+    type: 'PDF', 
+    size: '2.4 MB',
+    status: 'À consulter',
+    statusColor: 'bg-blue-100 text-blue-800'
+  },
+  { 
+    id: 2, 
+    name: 'Résultats analyse sanguine', 
+    date: '5 Déc 2023', 
+    type: 'PDF', 
+    size: '1.8 MB',
+    status: 'Consulté',
+    statusColor: 'bg-gray-100 text-gray-800'
+  },
+  { 
+    id: 3, 
+    name: 'Ordonnance médicale', 
+    date: '3 Déc 2023', 
+    type: 'PDF', 
+    size: '1.2 MB',
+    status: 'À signer',
+    statusColor: 'bg-amber-100 text-amber-800'
+  },
+];
+
+const quickActions = [
+  {
+    id: 1,
+    title: 'Prendre RDV',
+    description: 'Nouvelle consultation',
+    icon: CalendarIcon,
+    iconColor: 'text-blue-600',
+    bgColor: 'bg-blue-50',
+    link: '/patient/appointments/new',
+    gradient: 'from-blue-500 to-blue-600'
+  },
+  {
+    id: 2,
+    title: 'Consultation en ligne',
+    description: 'Démarrer une visio',
+    icon: VideoCameraIcon,
+    iconColor: 'text-emerald-600',
+    bgColor: 'bg-emerald-50',
+    link: '/patient/video-consultation',
+    gradient: 'from-emerald-500 to-emerald-600'
+  },
+  {
+    id: 3,
+    title: 'Dossier médical',
+    description: 'Accéder au dossier',
+    icon: DocumentArrowDownIcon,
+    iconColor: 'text-purple-600',
+    bgColor: 'bg-purple-50',
+    link: '/patient/medical-records',
+    gradient: 'from-purple-500 to-purple-600'
+  },
+  {
+    id: 4,
+    title: 'Trouver un médecin',
+    description: 'Rechercher un spécialiste',
+    icon: UserGroupIcon,
+    iconColor: 'text-amber-600',
+    bgColor: 'bg-amber-50',
+    link: '/patient/doctors',
+    gradient: 'from-amber-500 to-amber-600'
+  },
+];
+
+const Dashboard = () => {
+  return (
+    <div className="space-y-8 p-4 md:p-6">
+      {/* Header avec bienvenue et recherche */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center">
+              <UserCircleIcon className="h-7 w-7 text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Bonjour, Thomas</h1>
+              <p className="mt-1 text-sm text-gray-500">
+                Bienvenue sur votre espace personnel de santé
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="relative max-w-md w-full lg:w-auto">
+          <div className="relative flex items-center">
+            <MagnifyingGlassIcon className="absolute left-3 h-5 w-5 text-gray-400 pointer-events-none" />
+            <input
+              type="search"
+              placeholder="Rechercher un document, un médecin..."
+              className="pl-10 pr-4 py-2.5 w-full rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Statistiques en grille moderne */}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div
+            key={stat.id}
+            className="bg-white rounded-2xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200 p-6"
+          >
+            <div className="flex items-start justify-between">
+              <div className={`${stat.bgColor} p-3 rounded-xl`}>
+                <stat.icon className={`h-6 w-6 ${stat.color}`} />
+              </div>
+              <div className={`text-xs font-medium px-2 py-1 rounded-full ${stat.trend.type === 'increase' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+                {stat.trend.value}
+              </div>
+            </div>
+            <div className="mt-4">
+              <p className="text-sm font-medium text-gray-500">{stat.name}</p>
+              <p className="mt-2 text-2xl font-bold text-gray-900">{stat.value}</p>
+              {stat.subValue && (
+                <p className="mt-1 text-sm text-gray-500">{stat.subValue}</p>
+              )}
+            </div>
+            <div className="mt-4 pt-4 border-t border-gray-100">
+              <div className="flex items-center text-xs text-gray-500">
+                <span>Mis à jour à l'instant</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Prochains rendez-vous */}
+        <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="p-6 border-b border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-semibold text-gray-900">Prochains rendez-vous</h2>
+                <p className="mt-1 text-sm text-gray-500">
+                  Vos consultations programmées
+                </p>
+              </div>
+              <Link
+                to="/patient/appointments"
+                className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+              >
+                Voir tout
+                <ChevronRightIcon className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          
+          <div className="divide-y divide-gray-100">
+            {appointments.map((appointment) => (
+              <div 
+                key={appointment.id} 
+                className="p-6 hover:bg-gray-50 transition-colors duration-150"
+              >
+                <div className="flex items-start gap-4">
+                  <div className={`flex-shrink-0 ${appointment.avatarColor} p-3 rounded-xl`}>
+                    <CalendarIcon className={`h-6 w-6 ${appointment.iconColor}`} />
+                  </div>
+                  
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-base font-medium text-gray-900">
+                          {appointment.name}
+                        </h3>
+                        <div className="mt-1 flex items-center gap-2 text-sm text-gray-500">
+                          <ClockIcon className="h-4 w-4" />
+                          <span>{appointment.date} à {appointment.time}</span>
+                          <span className="text-gray-300">•</span>
+                          <UserCircleIcon className="h-4 w-4" />
+                          <span>{appointment.doctor}</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary-700">
+                          <VideoCameraIcon className="h-3 w-3" />
+                          {appointment.type}
+                        </span>
+                        <span className="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
+                          {appointment.status}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-4 flex items-center gap-4">
+                      <button className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700">
+                        <ChatBubbleOvalLeftIcon className="h-4 w-4" />
+                        Envoyer un message
+                      </button>
+                      <button className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-700">
+                        <ClockIcon className="h-4 w-4" />
+                        Décaler le RDV
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          {appointments.length === 0 && (
+            <div className="p-12 text-center">
+              <CalendarIcon className="mx-auto h-12 w-12 text-gray-300" />
+              <h3 className="mt-4 text-sm font-medium text-gray-900">Aucun rendez-vous à venir</h3>
+              <p className="mt-1 text-sm text-gray-500">
+                Prenez votre premier rendez-vous pour commencer
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Actions rapides */}
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="p-6 border-b border-gray-100">
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">Actions rapides</h2>
+              <p className="mt-1 text-sm text-gray-500">
+                Accès rapide aux services principaux
+              </p>
+            </div>
+          </div>
+          
+          <div className="p-6 space-y-4">
+            {quickActions.map((action) => (
+              <Link
+                key={action.id}
+                to={action.link}
+                className="group relative flex items-center gap-4 p-4 rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all duration-200"
+              >
+                <div className={`flex-shrink-0 ${action.bgColor} p-3 rounded-lg group-hover:scale-105 transition-transform duration-200`}>
+                  <action.icon className={`h-6 w-6 ${action.iconColor}`} />
+                </div>
+                
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-900 group-hover:text-primary-600 transition-colors">
+                    {action.title}
+                  </p>
+                  <p className="mt-1 text-xs text-gray-500">
+                    {action.description}
+                  </p>
+                </div>
+                
+                <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="h-8 w-8 rounded-full bg-gradient-to-r from-primary-500 to-primary-600 flex items-center justify-center">
+                    <ArrowLongRightIcon className="h-4 w-4 text-white" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Derniers documents */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="p-6 border-b border-gray-100">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">Derniers documents</h2>
+              <p className="mt-1 text-sm text-gray-500">
+                Vos fichiers médicaux récents
+              </p>
+            </div>
+            <Link
+              to="/patient/documents"
+              className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
+            >
+              Voir tout
+              <ChevronRightIcon className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+        
+        <div className="divide-y divide-gray-100">
+          {documents.map((document) => (
+            <div 
+              key={document.id} 
+              className="p-6 hover:bg-gray-50 transition-colors duration-150"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex-shrink-0">
+                  <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+                    <DocumentTextIcon className="h-6 w-6 text-gray-600" />
+                  </div>
+                </div>
+                
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-sm font-medium text-gray-900 truncate">
+                        {document.name}
+                      </h3>
+                      <div className="mt-1 flex items-center gap-3 text-sm text-gray-500">
+                        <span>{document.date}</span>
+                        <span className="text-gray-300">•</span>
+                        <span>{document.size}</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-3">
+                      <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium ${document.statusColor}`}>
+                        {document.status}
+                      </span>
+                      <span className="inline-flex px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                        {document.type}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-4 flex items-center gap-4">
+                    <button className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700">
+                      <DocumentArrowDownIcon className="h-4 w-4" />
+                      Télécharger
+                    </button>
+                    <button className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-700">
+                      <DocumentTextIcon className="h-4 w-4" />
+                      Prévisualiser
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Section message de bienvenue */}
+      <div className="bg-gradient-to-r from-primary-500 to-primary-600 rounded-2xl shadow-lg overflow-hidden">
+        <div className="p-8 md:p-10">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-bold text-white">
+              Votre santé, notre priorité
+            </h2>
+            <p className="mt-3 text-primary-100">
+              Accédez à tous vos services de santé en un seul endroit. 
+              Générez vos rapports, consultez vos résultats et gérez vos rendez-vous facilement.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-4">
+              <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-primary-600 font-medium rounded-xl hover:bg-gray-50 transition-colors duration-200">
+                <PlusIcon className="h-5 w-5" />
+                Nouvelle consultation
+              </button>
+              <button className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors duration-200">
+                Explorer les services
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Dashboard;
