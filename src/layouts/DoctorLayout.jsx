@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import React, { useState, useRef, useEffect } from 'react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   CalendarIcon,
   VideoCameraIcon,
@@ -15,12 +15,75 @@ import {
   ChartPieIcon,
   HomeIcon,
   UserGroupIcon,
-  ClockIcon
+  ClockIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  ChevronDownIcon,
+  QuestionMarkCircleIcon,
+  EnvelopeIcon,
+  XMarkIcon,
+  UserIcon
 } from '@heroicons/react/24/outline';
 
 const DoctorLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const notificationsRef = useRef(null);
+  const profileRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Données factices pour les notifications
+  const [notifications, setNotifications] = useState([
+    {
+      id: 1,
+      title: 'Nouvelle demande de consultation',
+      message: 'M. Martin souhaite prendre rendez-vous',
+      time: 'Il y a 5 minutes',
+      read: false,
+      icon: CalendarIcon,
+      iconColor: 'text-blue-500',
+      bgColor: 'bg-blue-50'
+    },
+    {
+      id: 2,
+      title: 'Message non lu',
+      message: 'Vous avez un nouveau message du patient Dupont',
+      time: 'Il y a 1 heure',
+      read: true,
+      icon: ChatBubbleLeftRightIcon,
+      iconColor: 'text-green-500',
+      bgColor: 'bg-green-50'
+    },
+    {
+      id: 3,
+      title: 'Document signé',
+      message: 'Le patient Martin a signé son consentement',
+      time: 'Il y a 1 jour',
+      read: true,
+      icon: DocumentTextIcon,
+      iconColor: 'text-purple-500',
+      bgColor: 'bg-purple-50'
+    }
+  ]);
+
+  // Fermer les menus déroulants quand on clique à l'extérieur
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (notificationsRef.current && !notificationsRef.current.contains(event.target)) {
+        setNotificationsOpen(false);
+      }
+      if (profileRef.current && !profileRef.current.contains(event.target)) {
+        setProfileOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
 
   const navigation = [
     { name: 'Tableau de bord', href: '/medecin', icon: HomeIcon, current: location.pathname === '/medecin' },
@@ -100,26 +163,259 @@ const DoctorLayout = () => {
         </div>
       </div>
 
-      {/* Mobile header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-20 bg-white shadow-sm">
-        <div className="flex items-center justify-between h-16 px-4">
-          <button 
-            onClick={() => setSidebarOpen(true)}
-            className="text-gray-500 hover:text-gray-600"
-          >
-            <span className="sr-only">Ouvrir le menu</span>
-            <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-          <div className="text-lg font-semibold text-gray-900">Tableau de bord</div>
-          <div className="w-6"></div>
+      {/* Top Navigation Bar */}
+      <div className="fixed right-0 left-0 md:left-64 top-0 z-10 bg-white border-b border-gray-200">
+        <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+          {/* Mobile menu button */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              className="md:hidden text-gray-500 hover:text-gray-600"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <span className="sr-only">Ouvrir le menu</span>
+              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            
+            {/* Page title */}
+            <h1 className="ml-4 text-lg font-medium text-gray-900">
+              {navigation.find(item => item.current)?.name || 'Tableau de bord'}
+            </h1>
+          </div>
+          
+          {/* Search bar */}
+          <div className="flex-1 max-w-xl px-4">
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <MagnifyingGlassIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
+              </div>
+              <input
+                type="text"
+                className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-full leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                placeholder="Rechercher un patient, un document..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+          </div>
+          
+          {/* Right side icons */}
+          <div className="flex items-center space-x-4">
+            {/* New Appointment Button */}
+          
+            
+            {/* Notifications */}
+            <div className="relative" ref={notificationsRef}>
+              <button
+                type="button"
+                className="p-1 rounded-full text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                onClick={() => setNotificationsOpen(!notificationsOpen)}
+              >
+                <span className="sr-only">Voir les notifications</span>
+                <BellIcon className="h-6 w-6" aria-hidden="true" />
+                {notifications.some(n => !n.read) && (
+                  <span className="absolute top-0 right-0 block h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white">
+                    <span className="sr-only">Notifications non lues</span>
+                  </span>
+                )}
+              </button>
+              
+              {/* Notifications dropdown */}
+              {notificationsOpen && (
+                <div className="origin-top-right absolute right-0 mt-2 w-80 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
+                  <div className="py-1">
+                    <div className="flex items-center justify-between px-4 py-2 border-b border-gray-200">
+                      <h3 className="text-base font-medium text-gray-900">Notifications</h3>
+                      <button
+                        type="button"
+                        onClick={() => setNotificationsOpen(false)}
+                        className="text-gray-400 hover:text-gray-500"
+                      >
+                        <span className="sr-only">Fermer</span>
+                        <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <div className="max-h-96 overflow-y-auto">
+                      {notifications.map((notification) => (
+                        <div
+                          key={notification.id}
+                          className={`px-4 py-3 hover:bg-gray-50 cursor-pointer ${
+                            !notification.read ? 'bg-blue-50' : ''
+                          }`}
+                          onClick={() => {
+                            // Navigate based on notification type
+                            if (notification.title.includes('demande')) {
+                              navigate('/medecin/agenda');
+                            } else if (notification.title.includes('message')) {
+                              navigate('/medecin/messagerie');
+                            }
+                            setNotifications(notifications.map(n => 
+                              n.id === notification.id ? { ...n, read: true } : n
+                            ));
+                            setNotificationsOpen(false);
+                          }}
+                        >
+                          <div className="flex">
+                            <div className="flex-shrink-0">
+                              <notification.icon
+                                className={`h-5 w-5 ${notification.iconColor}`}
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <div className="ml-3">
+                              <p className="text-sm font-medium text-gray-900">
+                                {notification.title}
+                              </p>
+                              <p className="text-sm text-gray-500">
+                                {notification.message}
+                              </p>
+                              <p className="text-xs text-gray-400 mt-1">
+                                {notification.time}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                      {notifications.length === 0 && (
+                        <div className="px-4 py-3 text-center text-sm text-gray-500">
+                          Aucune notification
+                        </div>
+                      )}
+                    </div>
+                    {notifications.some(n => !n.read) && (
+                      <div className="border-t border-gray-200 px-4 py-2">
+                        <button
+                          type="button"
+                          className="w-full text-center text-sm font-medium text-blue-600 hover:text-blue-800"
+                          onClick={() => {
+                            setNotifications(notifications.map(n => ({ ...n, read: true })));
+                          }}
+                        >
+                          Tout marquer comme lu
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+            
+            {/* Profile dropdown */}
+            <div className="relative ml-4" ref={profileRef}>
+              <button
+                type="button"
+                className="flex items-center max-w-xs rounded-full bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                id="user-menu"
+                onClick={() => setProfileOpen(!profileOpen)}
+              >
+                <span className="sr-only">Ouvrir le menu utilisateur</span>
+                <UserCircleIcon className="h-8 w-8 text-gray-400" />
+                <ChevronDownIcon className="ml-1 h-4 w-4 text-gray-500" />
+              </button>
+              
+              {/* Profile dropdown menu */}
+              {/* {profileOpen && (
+                <div className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
+                  <div className="py-1">
+                    <div className="px-4 py-2 border-b border-gray-200">
+                      <p className="text-sm font-medium text-gray-900">Dr. Dupont</p>
+                      <p className="text-xs text-gray-500">Cardiologue</p>
+                    </div>
+                    <Link
+                      to="/medecin/parametres"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setProfileOpen(false)}
+                    >
+                      Paramètres
+                    </Link>
+                    <Link
+                      to="/medecin/profil"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setProfileOpen(false)}
+                    >
+                      Mon profil
+                    </Link>
+                    <Link
+                      to="/aide"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      onClick={() => setProfileOpen(false)}
+                    >
+                      Aide et support
+                    </Link>
+                    <div className="border-t border-gray-200">
+                      <Link
+                        to="/connexion"
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                        onClick={() => {
+                          // Handle logout
+                          setProfileOpen(false);
+                        }}
+                      >
+                        Déconnexion
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              )} */}
+              {profileOpen && (
+                                <div className="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-10">
+                                  <div className="py-1" role="none">
+                                    <div className="px-4 py-2 border-b border-gray-100">
+                                      <p className="text-sm font-medium text-gray-900">Dr DUPONT</p>
+                                      <p className="text-sm font-medium text-gray-900">Cardiologue</p>
+                                      <p className="text-xs text-gray-500 truncate">dupont.rob@example.com</p>
+                                    </div>
+                                    <Link
+                                      to="/medecin/parametres"
+                                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                      onClick={() => setProfileOpen(false)}
+                                    >
+                                      <UserIcon className="mr-3 h-5 w-5 text-gray-400" />
+                                      Mon profil
+                                    </Link>
+                                    {/* <Link
+                                      to="/patient/parametres"
+                                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                      onClick={() => setProfileOpen(false)}
+                                    >
+                                      <Cog6ToothIcon className="mr-3 h-5 w-5 text-gray-400" />
+                                      Paramètres
+                                    </Link>
+                                    <div className="border-t border-gray-100 my-1"></div>
+                                    <Link
+                                      to="/aide"
+                                      className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                      onClick={() => setProfileOpen(false)}
+                                    >
+                                      <QuestionMarkCircleIcon className="mr-3 h-5 w-5 text-gray-400" />
+                                      Aide & Support
+                                    </Link> */}
+                                    <div className="border-t border-gray-100 my-1"></div>
+                                    <button
+                                      onClick={() => {
+                                        // Logique de déconnexion
+                                        console.log('Déconnexion');
+                                        // Rediriger vers la page de connexion
+                                        navigate('/connexion');
+                                      }}
+                                      className="w-full text-left flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+                                    >
+                                      <ArrowLeftOnRectangleIcon className="mr-3 h-5 w-5 text-red-500" />
+                                      Déconnexion
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Main content */}
-      <div className="md:pl-64 pt-16 md:pt-0">
-        <main className="p-4 md:p-8">
+      <div className="md:pl-64 pt-16">
+        <main className="py-6 px-4 sm:px-6 lg:px-8">
           <Outlet />
         </main>
       </div>

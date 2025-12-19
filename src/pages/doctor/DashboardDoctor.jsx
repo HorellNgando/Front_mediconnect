@@ -126,7 +126,7 @@ const DashboardDoctor = () => {
       </div>
 
       {/* Main content */}
-      <div className="md:pl-64 pt-16 md:pt-0">
+      <div className=" pt-16 md:pt-0">
         <main className="p-4 md:p-8">
           {/* En-tête */}
           <div className="pb-5 border-b border-gray-200">
