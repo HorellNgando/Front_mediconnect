@@ -13,7 +13,6 @@ import {
   ChatBubbleLeftRightIcon,
   PlusIcon,
   EllipsisVerticalIcon,
-  ShieldCheckIcon,
   ArrowPathIcon,
   CurrencyEuroIcon,
   Bars3Icon,
@@ -25,7 +24,12 @@ import {
   Cog6ToothIcon,
   QuestionMarkCircleIcon,
   EnvelopeIcon,
-  ClockIcon
+  ClockIcon,
+  UserGroupIcon,
+  BuildingOfficeIcon,
+  StarIcon,
+  CreditCardIcon,
+  MapPinIcon
 } from '@heroicons/react/24/outline';
 import { useMediaQuery } from 'react-responsive';
 
@@ -157,6 +161,16 @@ const PatientLayout = () => {
       ]
     },
     { 
+      name: 'Rechercher médecin', 
+      href: '/patient/recherche-medecins', 
+      icon: UserGroupIcon 
+    },
+    { 
+      name: 'Hôpitaux', 
+      href: '/patient/recherche-hopitaux', 
+      icon: BuildingOfficeIcon 
+    },
+    { 
       name: 'Dossiers médicaux', 
       href: '/patient/dossiers-medicaux', 
       icon: DocumentTextIcon 
@@ -167,7 +181,7 @@ const PatientLayout = () => {
       icon: DocumentIcon 
     },
     { 
-      name: 'Consultation', 
+      name: 'Consultation vidéo', 
       href: '/patient/consultation-video', 
       icon: VideoCameraIcon 
     },
@@ -178,42 +192,25 @@ const PatientLayout = () => {
       badge: 3 
     },
     { 
-      name: 'Mon assurance', 
-      href: '/patient/assurance', 
-      icon: ShieldCheckIcon,
-      subItems: [
-        { 
-          name: 'Nouveau contrat', 
-          href: '/patient/assurance/nouveau', 
-          icon: PlusIcon,
-          description: 'Souscrire une nouvelle assurance'
-        },
-        { 
-          name: 'Paiements', 
-          href: '/patient/assurance/paiement/1', 
-          icon: CurrencyEuroIcon,
-          description: 'Gérer les paiements et factures'
-        },
-        { 
-          name: 'Envoyer des documents', 
-          href: '/patient/assurance/upload', 
-          icon: DocumentTextIcon,
-          description: 'Transmettre des documents médicaux'
-        },
-        { 
-          name: 'Mes contrats', 
-          href: '/patient/assurance/contrats', 
-          icon: DocumentIcon,
-          description: 'Voir mes contrats en cours'
-        },
-        { 
-          name: 'Mes remboursements', 
-          href: '/patient/assurance/remboursements', 
-          icon: ArrowPathIcon,
-          description: 'Suivre mes demandes de remboursement'
-        }
-      ]
+      name: 'Paiement', 
+      href: '/patient/paiement', 
+      icon: CreditCardIcon 
     },
+    { 
+      name: 'Avis', 
+      href: '/patient/avis', 
+      icon: StarIcon 
+    },
+    { 
+      name: 'Mon profil', 
+      href: '/patient/profil', 
+      icon: UserCircleIcon 
+    },
+    { 
+      name: 'Aide & Support', 
+      href: '/patient/aide', 
+      icon: QuestionMarkCircleIcon 
+    }
   ];
 
   const isActive = (href, exact = false) => {
@@ -578,7 +575,7 @@ const PatientLayout = () => {
                         className="text-sm font-medium text-primary-600 hover:text-primary-800"
                         onClick={(e) => {
                           e.preventDefault();
-                          navigate('/patient/notifications');
+                          navigate('/patient/messages');
                           setNotificationsOpen(false);
                         }}
                       >
@@ -630,23 +627,14 @@ const PatientLayout = () => {
                         <UserIcon className="mr-3 h-5 w-5 text-gray-400" />
                         Mon profil
                       </Link>
-                      {/* <Link
-                        to="/patient/parametres"
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                        onClick={() => setProfileOpen(false)}
-                      >
-                        <Cog6ToothIcon className="mr-3 h-5 w-5 text-gray-400" />
-                        Paramètres
-                      </Link>
-                      <div className="border-t border-gray-100 my-1"></div>
                       <Link
-                        to="/aide"
+                        to="/patient/aide"
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                         onClick={() => setProfileOpen(false)}
                       >
                         <QuestionMarkCircleIcon className="mr-3 h-5 w-5 text-gray-400" />
                         Aide & Support
-                      </Link> */}
+                      </Link>
                       <div className="border-t border-gray-100 my-1"></div>
                       <button
                         onClick={() => {

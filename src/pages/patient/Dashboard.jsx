@@ -16,7 +16,11 @@ import {
   DocumentArrowDownIcon,
   UserCircleIcon,
   ChartBarIcon,
-  ChatBubbleOvalLeftIcon
+  ChatBubbleOvalLeftIcon,
+  MapPinIcon,
+  StarIcon,
+  CreditCardIcon,
+  BuildingOfficeIcon
 } from '@heroicons/react/24/outline';
 
 const stats = [
@@ -125,39 +129,79 @@ const quickActions = [
     icon: CalendarIcon,
     iconColor: 'text-blue-600',
     bgColor: 'bg-blue-50',
-    link: '/patient/appointments/new',
+    link: '/patient/rendez-vous/nouveau',
     gradient: 'from-blue-500 to-blue-600'
   },
   {
     id: 2,
-    title: 'Consultation en ligne',
-    description: 'Démarrer une visio',
-    icon: VideoCameraIcon,
+    title: 'Rechercher médecin',
+    description: 'Par spécialité',
+    icon: UserGroupIcon,
     iconColor: 'text-emerald-600',
     bgColor: 'bg-emerald-50',
-    link: '/patient/video-consultation',
+    link: '/patient/recherche-medecins',
     gradient: 'from-emerald-500 to-emerald-600'
   },
   {
     id: 3,
-    title: 'Dossier médical',
-    description: 'Accéder au dossier',
-    icon: DocumentArrowDownIcon,
+    title: 'Consultation vidéo',
+    description: 'Démarrer une visio',
+    icon: VideoCameraIcon,
     iconColor: 'text-purple-600',
     bgColor: 'bg-purple-50',
-    link: '/patient/medical-records',
+    link: '/patient/consultation-video',
     gradient: 'from-purple-500 to-purple-600'
   },
   {
     id: 4,
-    title: 'Trouver un médecin',
-    description: 'Rechercher un spécialiste',
-    icon: UserGroupIcon,
+    title: 'Dossier médical',
+    description: 'Historique santé',
+    icon: DocumentArrowDownIcon,
     iconColor: 'text-amber-600',
     bgColor: 'bg-amber-50',
-    link: '/patient/doctors',
+    link: '/patient/dossiers-medicaux',
     gradient: 'from-amber-500 to-amber-600'
   },
+  {
+    id: 5,
+    title: 'Messagerie',
+    description: 'Messages médecins',
+    icon: ChatBubbleLeftRightIcon,
+    iconColor: 'text-red-600',
+    bgColor: 'bg-red-50',
+    link: '/patient/messages',
+    gradient: 'from-red-500 to-red-600'
+  },
+  {
+    id: 6,
+    title: 'Hôpitaux',
+    description: 'Proches de moi',
+    icon: BuildingOfficeIcon,
+    iconColor: 'text-indigo-600',
+    bgColor: 'bg-indigo-50',
+    link: '/patient/recherche-hopitaux',
+    gradient: 'from-indigo-500 to-indigo-600'
+  },
+  {
+    id: 7,
+    title: 'Paiement',
+    description: 'Payer consultation',
+    icon: CreditCardIcon,
+    iconColor: 'text-green-600',
+    bgColor: 'bg-green-50',
+    link: '/patient/paiement',
+    gradient: 'from-green-500 to-green-600'
+  },
+  {
+    id: 8,
+    title: 'Mon profil',
+    description: 'Modifier infos',
+    icon: UserCircleIcon,
+    iconColor: 'text-gray-600',
+    bgColor: 'bg-gray-50',
+    link: '/patient/profil',
+    gradient: 'from-gray-500 to-gray-600'
+  }
 ];
 
 const Dashboard = () => {
@@ -234,7 +278,7 @@ const Dashboard = () => {
                 </p>
               </div>
               <Link
-                to="/patient/appointments"
+                to="/patient/rendez-vous"
                 className="inline-flex items-center gap-1 text-sm font-medium text-primary-600 hover:text-primary-700 transition-colors"
               >
                 Voir tout
@@ -281,14 +325,22 @@ const Dashboard = () => {
                     </div>
                     
                     <div className="mt-4 flex items-center gap-4">
-                      <button className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700">
+                      <Link to="/patient/messages" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700">
                         <ChatBubbleOvalLeftIcon className="h-4 w-4" />
                         Envoyer un message
-                      </button>
+                      </Link>
                       <button className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-700">
                         <ClockIcon className="h-4 w-4" />
                         Décaler le RDV
                       </button>
+                      <Link to="/patient/paiement" className="inline-flex items-center gap-1.5 text-sm font-medium text-green-600 hover:text-green-700">
+                        <CreditCardIcon className="h-4 w-4" />
+                        Payer
+                      </Link>
+                      <Link to="/patient/avis" className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700">
+                        <StarIcon className="h-4 w-4" />
+                        Donner un avis
+                      </Link>
                     </div>
                   </div>
                 </div>

@@ -22,19 +22,37 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Fonction de connexion
-  const login = async (email, password) => {
+  const login = async (email, password, role = 'patient') => {
     // Ici, vous devriez faire un appel API pour vérifier les identifiants
-    // Pour l'instant, on simule une connexion réussie
+    // Pour l'instant, on simule une connexion réussie avec rôle spécifié
     const user = { 
       id: '1', 
       email, 
       name: 'Jean Dupont',
-      role: 'patient',
+      role: role,
       token: 'dummy-jwt-token'
     };
     
     setCurrentUser(user);
     localStorage.setItem('user', JSON.stringify(user));
+    
+    // Rediriger vers le dashboard approprié selon le rôle
+    switch (role) {
+      case 'admin':
+        navigate('/admin/tableau-de-bord');
+        break;
+      case 'doctor':
+        navigate('/medecin/tableau-de-bord');
+        break;
+      case 'hospital':
+        navigate('/hopital/tableau-de-bord');
+        break;
+      case 'patient':
+      default:
+        navigate('/patient/tableau-de-bord');
+        break;
+    }
+    
     return user;
   };
 
@@ -45,12 +63,29 @@ export function AuthProvider({ children }) {
     const user = { 
       id: '1', 
       ...userData,
-      role: 'patient',
       token: 'dummy-jwt-token'
     };
     
     setCurrentUser(user);
     localStorage.setItem('user', JSON.stringify(user));
+    
+    // Rediriger vers le dashboard approprié selon le rôle
+    switch (user.role) {
+      case 'admin':
+        navigate('/admin/tableau-de-bord');
+        break;
+      case 'doctor':
+        navigate('/medecin/tableau-de-bord');
+        break;
+      case 'hospital':
+        navigate('/hopital/tableau-de-bord');
+        break;
+      case 'patient':
+      default:
+        navigate('/patient/tableau-de-bord');
+        break;
+    }
+    
     return user;
   };
 
